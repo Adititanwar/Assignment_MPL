@@ -69,3 +69,18 @@ exports.getBlogById = async (req, res) => {
     res.status(500).json({ message: 'Error fetching blog' });
   }
 };
+
+exports.blogComments = async( req , res ) => {
+  try{
+    const {comment , id } = req.body; 
+    const  comments = await comments.create({
+    comment,
+    author: req.user._id,
+
+    });
+    res.status(201).json({comments})
+
+  }catch(err){
+    res.status(500).json({message: 'Error in commenting'})
+  }
+}
