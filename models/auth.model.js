@@ -4,12 +4,12 @@ const bcrypt = require('bcrypt');
 const userSchema = new mongoose.Schema({
   name: {
     type: String,
-    required: true, //name required
+    required: true,
   },
   email: {
-    type: String, //email required
+    type: String,
     required: true,
-    unique: true, // should be unique
+    unique: true,
     lowercase: true,
   },
   password: {
@@ -17,9 +17,16 @@ const userSchema = new mongoose.Schema({
     required: true,
     minlength: 6,
   },
+  role: {  
+    type: String,
+    enum: ['user', 'admin'],
+    default: 'user',
+  },
 }, { timestamps: true });
 
 userSchema.pre('save', async function(next) {
+  if (!this.isModified('password')) return next(); 
+  
   try {
     const salt = await bcrypt.genSalt(10);
     this.password = await bcrypt.hash(this.password, salt);

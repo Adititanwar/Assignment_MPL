@@ -15,10 +15,7 @@ const blogSchema = new mongoose.Schema({
     ref: 'User',
     required: true,
   },
-  comments:{
-    type: mongoose.Schema.Types.ObjectId,
-    ref : 'User',
-  }
+  
 }, { timestamps: true });
 
 module.exports = mongoose.model('Blog', blogSchema);
